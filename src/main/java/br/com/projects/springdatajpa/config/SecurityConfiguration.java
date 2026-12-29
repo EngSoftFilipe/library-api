@@ -31,6 +31,7 @@ public class SecurityConfiguration {
                 .authorizeHttpRequests(auth -> {
                     auth.requestMatchers("/login").permitAll();
                     auth.requestMatchers(HttpMethod.POST,"/autores/**").hasRole("ADMIN");
+                    auth.requestMatchers("/usuarios/**").hasRole("ADMIN");
                     auth.requestMatchers(HttpMethod.DELETE,"/autores/**").hasRole("ADMIN");
                     auth.requestMatchers(HttpMethod.PUT,"/autores/**").hasRole("ADMIN");
                     auth.requestMatchers(HttpMethod.GET,"/autores/**").hasAnyRole("USER", "ADMIN");
