@@ -16,8 +16,10 @@ public class SecurityConfiguration {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
         return http
                 .csrf(AbstractHttpConfigurer::disable)
-//              .formLogin(configurer -> configurer.loginPage("/login.html").successForwardUrl("/home.html")) => com frontend
-                .formLogin(Customizer.withDefaults())
+                .formLogin(configurer -> {
+                    configurer.loginPage("/login").permitAll();
+                })
+                .logout(logout -> logout.permitAll()) // --> libera também a volta do logout
                 .httpBasic(Customizer.withDefaults())
                 .authorizeHttpRequests(auth -> {
                     auth.anyRequest().authenticated();

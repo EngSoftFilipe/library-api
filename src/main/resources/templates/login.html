@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+          crossorigin="anonymous">
+</head>
+<body class="bg-body-tertiary">
+
+<main class="container min-vh-100 d-flex justify-content-center align-items-center">
+    <div class="card shadow-sm w-100" style="max-width: 400px;">
+        <div class="card-body p-4">
+            <h1 class="h3 text-center mb-4">Library</h1>
+
+            <!-- d-none esconde os avisos; o script no fim da página mostra o certo -->
+            <div id="aviso-erro" class="alert alert-danger d-none" role="alert">
+                Usuário ou senha inválidos.
+            </div>
+            <div id="aviso-saida" class="alert alert-success d-none" role="alert">
+                Você saiu do sistema.
+            </div>
+
+            <!-- action: endereço que o Spring Security escuta para fazer o login -->
+            <form method="post" th:action="@{/login}">
+
+                <!-- name="username" e name="password" são os nomes que o Spring espera por padrão -->
+                <div class="mb-3">
+                    <label for="username" class="form-label">Usuário</label>
+                    <input type="text" id="username" name="username" class="form-control"
+                           autocomplete="username" required autofocus>
+                </div>
+
+                <div class="mb-4">
+                    <label for="password" class="form-label">Senha</label>
+                    <input type="password" id="password" name="password" class="form-control"
+                           autocomplete="current-password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Entrar</button>
+            </form>
+
+        </div>
+    </div>
+</main>
+
+<script>
+    // O Spring redireciona para /login?error (senha errada) ou /login?logout (ao sair).
+    // Os dois precisam de permitAll() no SecurityConfiguration para a página abrir.
+    const parametros = new URLSearchParams(window.location.search);
+
+    if (parametros.has("error")) {
+        document.querySelector("#aviso-erro").classList.remove("d-none");
+    }
+
+    if (parametros.has("logout")) {
+        document.querySelector("#aviso-saida").classList.remove("d-none");
+    }
+</script>
+</body>
+</html>
