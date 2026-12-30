@@ -9,6 +9,7 @@ import br.com.projects.springdatajpa.service.LivroService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,6 +24,7 @@ public class LivroController implements GenericController {
     private final LivroMapper mapper;
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<Void> salvar(@RequestBody @Valid CadastroLivroDTO dto) {
         Livro livro = mapper.toEntity(dto);
         livroService.salvar(livro, dto.idAutor());
@@ -31,6 +33,7 @@ public class LivroController implements GenericController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<ResultadoPesquisaLivroDTO> obterDetalhes(@PathVariable String id) {
         return livroService.obterPorId(UUID.fromString(id))
                 .map(mapper::toDTO)
@@ -39,6 +42,7 @@ public class LivroController implements GenericController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<Object> deletar(@PathVariable String id) {
         return livroService.obterPorId(UUID.fromString(id))
                 .map(livro -> {
@@ -48,6 +52,7 @@ public class LivroController implements GenericController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<List<ResultadoPesquisaLivroDTO>> pesquisa(
             @RequestParam(value = "isbn", required = false) String isbn,
             @RequestParam(value = "titulo", required = false) String titulo,
@@ -62,7 +67,8 @@ public class LivroController implements GenericController {
         return ResponseEntity.ok(lista);
     }
 
-    @PutMapping("/{id}")                                             // --> faltava: liga o método ao PUT /livros/{id}
+    @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<Void> atualizar(
             @PathVariable String id, @RequestBody @Valid CadastroLivroDTO dto) {
         return livroService.obterPorId(UUID.fromString(id))

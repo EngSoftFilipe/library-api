@@ -6,6 +6,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -16,6 +17,7 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity(securedEnabled = true, jsr250Enabled = true)
 public class SecurityConfiguration {
 
     @Bean
@@ -30,11 +32,7 @@ public class SecurityConfiguration {
                 .authorizeHttpRequests(auth -> {
                     auth.requestMatchers("/login").permitAll();
                     auth.requestMatchers(HttpMethod.POST,"/autores/**").hasRole("ADMIN");
-                    auth.requestMatchers("/usuarios/**").hasRole("ADMIN");
-                    auth.requestMatchers(HttpMethod.DELETE,"/autores/**").hasRole("ADMIN");
-                    auth.requestMatchers(HttpMethod.PUT,"/autores/**").hasRole("ADMIN");
-                    auth.requestMatchers(HttpMethod.GET,"/autores/**").hasAnyRole("USER", "ADMIN");
-                    auth.requestMatchers("/livros/**").hasAnyRole("USER", "ADMIN");
+
                     auth.anyRequest().authenticated();
                 })
                 .build();
