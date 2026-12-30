@@ -2,8 +2,10 @@ package br.com.projects.springdatajpa.service;
 
 import br.com.projects.springdatajpa.exceptions.OperacaoNaoPermitidaException;
 import br.com.projects.springdatajpa.model.Autor;
+import br.com.projects.springdatajpa.model.Usuario;
 import br.com.projects.springdatajpa.repository.AutorRepository;
 import br.com.projects.springdatajpa.repository.LivroRepository;
+import br.com.projects.springdatajpa.security.SecurityService;
 import br.com.projects.springdatajpa.validator.AutorValidador;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Example;
@@ -21,9 +23,12 @@ public class AutorService {
     private final AutorRepository repository;
     private final AutorValidador validator;
     private final LivroRepository livroRepository;
+    private final SecurityService securityService;
 
     public Autor salvar(Autor autor){
         validator.validar(autor);
+        Usuario usuario = securityService.obterUsuarioLogado();
+        autor.setIdUsuario(usuario.getId());
         return repository.save(autor);
     }
 
