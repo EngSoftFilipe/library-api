@@ -30,7 +30,7 @@ public class AutorController implements GenericController {
         return ResponseEntity.created(location).build();
     }
 
-    @GetMapping("{id}")
+    @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<AutorDTO> obterDados(@PathVariable("id") String id) {
         var idAutor = UUID.fromString(id);
@@ -41,7 +41,7 @@ public class AutorController implements GenericController {
     }
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('USER, ADMIN')")
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<List<AutorDTO>> pesquisaDetalhada(
             @RequestParam(required = false) String nome,
             @RequestParam(required = false) String nacionalidade) {
