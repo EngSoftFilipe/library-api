@@ -4,8 +4,10 @@ import br.com.projects.springdatajpa.exceptions.RegistroNaoEncontradoException;
 import br.com.projects.springdatajpa.model.Autor;
 import br.com.projects.springdatajpa.model.GeneroLivro;
 import br.com.projects.springdatajpa.model.Livro;
+import br.com.projects.springdatajpa.model.Usuario;
 import br.com.projects.springdatajpa.repository.AutorRepository;
 import br.com.projects.springdatajpa.repository.LivroRepository;
+import br.com.projects.springdatajpa.security.SecurityService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -22,11 +24,14 @@ public class LivroService {
 
     private final LivroRepository livroRepository;
     private final AutorRepository autorRepository;
+    private final SecurityService securityService;
 
     public Livro salvar(Livro livro, UUID idAutor) {
         Autor autor = autorRepository.findById(idAutor)
                 .orElseThrow(() -> new RegistroNaoEncontradoException("Autor não encontrado"));
         livro.setAutor(autor);
+        Usuario usuario = securityService.obterUsuarioLogado();
+        livro.setUsuario(usuario);
         return livroRepository.save(livro);
     }
 
